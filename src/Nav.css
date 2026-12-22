@@ -1,0 +1,312 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.navbar-section {
+    width: 100%;
+    padding: 16px 4%;
+}
+
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 16px 28px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Logo */
+
+.Title h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #222222;
+    cursor: pointer;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.Title span {
+    color: #EF1B24;
+}
+
+/* Navigation Links */
+
+.Links {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.Links ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.Auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.Nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+/* Theme Button */
+
+.Theme {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #FFF1F1;
+    color: #EF1B24;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.Theme:hover {
+    background-color: #EF1B24;
+    color: white;
+}
+
+/* Login and Signup */
+
+.Auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.Login {
+    background-color: white;
+    color: #EF1B24;
+    border: 1px solid #EF1B24;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.Login:hover {
+    background-color: #EF1B24;
+    color: white;
+}
+
+.SignUp {
+    background-color: #EF1B24;
+    color: white;
+    border: 1px solid #EF1B24;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.SignUp:hover {
+    background-color: #D4141C;
+    border-color: #D4141C;
+}
+
+.Login:active,
+.SignUp:active {
+    transform: scale(0.97);
+}
+.Theme i {
+    font-size: 17px;
+}
+
+.MenuButton {
+    display: none;
+    background: none;
+    border: none;
+    color: #EF1B24;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+@media (max-width: 768px) {
+
+    /* Navbar Layout */
+
+    .navbar-section {
+        padding: 12px 3%;
+    }
+
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 18px;
+        gap: 0;
+    }
+
+    /* Logo */
+
+    .Title {
+        order: 1;
+    }
+
+    .Title h1 {
+        font-size: 24px;
+    }
+
+    /* Theme and Hamburger */
+
+    .Nav-actions {
+        order: 2;
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .MenuButton {
+        display: block;
+        background: none;
+        border: none;
+        color: #EF1B24;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    /* Mobile Navigation Menu */
+
+   .Links {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 100%;
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    padding-top: 0;
+    margin-top: 0;
+    pointer-events: none;
+
+    transition:
+        max-height 0.4s ease,
+        opacity 0.3s ease,
+        padding 0.3s ease,
+        margin 0.3s ease,
+        visibility 0.3s ease;
+}
+
+   .Links.active {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+
+    max-height: 500px;
+    opacity: 1;
+    visibility: visible;
+    padding-top: 20px;
+    margin-top: 15px;
+    border-top: 1px solid #eeeeee;
+    pointer-events: auto;
+}
+    .Links ul {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .Links a {
+        font-size: 16px;
+    }
+
+    /* Login and Signup */
+
+    .Auth {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .Auth button {
+        width: 100%;
+    }
+
+}
+
+/* Tablet Responsive Design */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .navbar-section {
+        padding: 14px 2%;
+    }
+
+    .navbar {
+        padding: 14px 18px;
+        gap: 15px;
+    }
+
+    /* Logo */
+
+    .Title h1 {
+        font-size: 24px;
+    }
+
+    /* Navigation Links */
+
+    .Links {
+        gap: 12px;
+    }
+
+    .Links ul {
+        gap: 14px;
+    }
+
+    .Links a {
+        font-size: 14px;
+    }
+
+    /* Right Side Actions */
+
+    .Nav-actions {
+        gap: 8px;
+    }
+
+    .Auth {
+        gap: 8px;
+    }
+
+    .Login,
+    .SignUp {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    .Theme {
+        width: 36px;
+        height: 36px;
+    }
+}
