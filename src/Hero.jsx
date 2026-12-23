@@ -81,7 +81,7 @@ function Hero() {
 
       <div className="hero-image" ref={imageRef}>
         <img
-          src="/car-image.png"
+          src="/Black-car.jpg"
           alt="RideEase Car"
         />
       </div>
