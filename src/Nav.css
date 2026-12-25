@@ -5,7 +5,8 @@
 
 .navbar-section {
     width: 100%;
-    padding: 16px 4%;
+    /* padding: 16px 4%; */
+    margin-bottom: 2px;
 }
 
 .navbar {
@@ -15,8 +16,9 @@
     align-items: center;
     gap: 30px;
     padding: 16px 28px;
-    background-color: white;
+    background-color: black;
     border-radius: 16px;
+
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
@@ -25,7 +27,7 @@
 .Title h1 {
     font-size: 28px;
     font-weight: 800;
-    color: #222222;
+    color: white;
     cursor: pointer;
     margin: 0;
     white-space: nowrap;
@@ -56,12 +58,21 @@
 }
 .Links ul a {
     text-decoration: none;
-    color: black;
+    color: white;
   
 }
 
 .Links a:active{
     color: Red;
+  
+}
+.Links a:hover{
+    color: #D4141C;
+    text-decoration: underline;
+    transition: all;
+    transition-duration: 2s;
+    font-size: larger;
+    
   
 }
 

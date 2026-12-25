@@ -1,56 +1,60 @@
-
 import React, { useRef } from "react";
 import "./Hero.css";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 
 function Hero() {
-
   const taglineRef = useRef(null);
   const headingRef = useRef(null);
   const descRef = useRef(null);
   const buttonsRef = useRef(null);
   const imageRef = useRef(null);
 
-  useGSAP(() => {
+  // Scroll to Booking Section
+  const handleBookRide = () => {
+    document.getElementById("ride")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
 
+  // GSAP Animation
+  useGSAP(() => {
     const tl = gsap.timeline();
 
     tl.from(taglineRef.current, {
       x: -50,
       opacity: 0,
       duration: 0.7,
-      ease: "power3.out"
+      ease: "power3.out",
     })
-
-    .from(headingRef.current, {
-      x: -60,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power3.out"
-    })
-
-    .from(descRef.current, {
-      y: 25,
-      opacity: 0,
-      duration: 0.6
-    })
-
-    .from(buttonsRef.current.children, {
-      y: 20,
-      opacity: 0,
-      stagger: 0.2,
-      duration: 0.5
-    })
-
-    .from(imageRef.current, {
-      x: 100,
-      opacity: 0,
-      duration: 1,
-      ease: "power3.out"
-    }, "-=0.5");
-
+      .from(headingRef.current, {
+        x: -60,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+      })
+      .from(descRef.current, {
+        y: 25,
+        opacity: 0,
+        duration: 0.6,
+      })
+    .from(".book-ride-btn", {
+  y: 20,
+  opacity: 0,
+  duration: 0.5,
+})
+      .from(
+        imageRef.current,
+        {
+          x: 100,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+        },
+        "-=0.5"
+      );
   }, { dependencies: [] });
 
   return (
@@ -73,17 +77,20 @@ function Hero() {
         </p>
 
         <div className="hero-buttons" ref={buttonsRef}>
-          <button>Book a Ride</button>
-          <button>Watch Demo</button>
+          <button
+            type="button"
+            className="book-ride-btn"
+            onClick={handleBookRide}
+          >
+            Book a Ride
+            <i className="fa-solid fa-arrow-right"></i>
+          </button>
         </div>
 
       </div>
 
       <div className="hero-image" ref={imageRef}>
-        <img
-          src="/Black-car.jpg"
-          alt="RideEase Car"
-        />
+        <img src="/Black-car.jpg" alt="RideEase Car" />
       </div>
 
     </section>
