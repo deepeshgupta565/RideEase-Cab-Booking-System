@@ -54,18 +54,26 @@ function About() {
       });
 
       // Mission and Vision Cards Animation
-      gsap.from(".purpose-card", {
-        y: 70,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.25,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".about-purpose",
-          start: "top 85%",
-          toggleActions: "play none none none",
-        },
-      });
+      gsap.fromTo(
+  ".purpose-card",
+  {
+    y: 50,
+    autoAlpha: 0,
+  },
+  {
+    y: 0,
+    autoAlpha: 1,
+    duration: 0.9,
+    stagger: 0.25,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: ".about-purpose",
+      start: "top 95%",
+      toggleActions: "play none none none",
+      once: true,
+    },
+  }
+);
 
       // Why Choose Us Heading Animation
       gsap.from(".why-header", {

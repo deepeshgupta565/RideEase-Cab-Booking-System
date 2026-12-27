@@ -291,3 +291,16 @@
     padding: 27px 20px;
   }
 }
+/* SPACING FIX */
+
+.about-content {
+  margin-bottom: 65px;
+}
+
+.about-purpose {
+  margin-bottom: 65px;
+}
+
+.why-header {
+  margin-bottom: 30px;
+}

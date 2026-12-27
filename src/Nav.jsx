@@ -5,7 +5,7 @@ import React, { useState, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-function Nav() {
+function Nav({ onLoginClick, onSignupClick }) {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -64,8 +64,8 @@ function Nav() {
                     </ul>
 
                     <div className="Auth">
-                        <button className="Login">Login</button>
-                        <button className="SignUp">Sign Up</button>
+                        <button className="Login" onClick={onLoginClick}>Login</button>
+                        <button className="SignUp" onClick={onSignupClick}>Sign Up</button>
                     </div>
                 </div>
 
