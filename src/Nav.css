@@ -85,33 +85,20 @@
 .Nav-actions {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 18px;
 }
 /* Theme Button */
 
-.Theme {
-    width: 40px;
-    height: 40px;
-    border: none;
-    background: #FFF1F1;
-    color: #EF1B24;
-    border-radius: 50%;
-    font-size: 17px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
 
-.Theme:hover {
-    background-color: #EF1B24;
-    color: white;
-}
+
+
 
 /* Login and Signup */
 
 .Auth {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 18px;
 }
 
 .Login {

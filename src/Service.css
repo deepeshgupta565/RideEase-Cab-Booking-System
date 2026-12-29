@@ -1,0 +1,382 @@
+
+/* ============================= */
+/* SERVICES SECTION */
+/* ============================= */
+
+.services-section {
+    width: 100%;
+    padding: 90px 6%;
+    background: #17191F;
+    color: #FFFFFF;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* ============================= */
+/* SECTION HEADER */
+/* ============================= */
+
+.services-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 55px;
+}
+
+.services-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #EF1B24;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.services-heading {
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    color: #FFFFFF;
+}
+
+.services-heading span {
+    color: #EF1B24;
+}
+
+.services-subtitle {
+    color: #B8BBC4;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* ============================= */
+/* SERVICES GRID */
+/* ============================= */
+
+.services-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+/* ============================= */
+/* SERVICE CARD */
+/* ============================= */
+
+.service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    background: #20232B;
+    border: 1px solid #353943;
+    border-radius: 16px;
+
+    padding: 26px 22px;
+
+    min-height: 390px;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: #EF1B24;
+
+    box-shadow: 0 15px 35px rgba(239, 27, 36, 0.12);
+
+    background: #252831;
+}
+
+/* Card Top */
+
+.service-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+/* Service Icon */
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(239, 27, 36, 0.12);
+    color: #EF1B24;
+
+    border-radius: 14px;
+
+    font-size: 25px;
+
+    transition: 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    background: #EF1B24;
+    color: #FFFFFF;
+    transform: rotate(-5deg) scale(1.05);
+}
+
+/* Service Tag */
+
+.service-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #EF1B24;
+
+    background: rgba(239, 27, 36, 0.10);
+
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+/* Card Heading */
+
+.service-card h3 {
+    color: #FFFFFF;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 13px;
+}
+
+/* Description */
+
+.service-description {
+    color: #B8BBC4;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 22px;
+}
+
+/* Features */
+
+.service-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.service-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #D6D8DE;
+    font-size: 13px;
+}
+
+.service-feature i {
+    color: #EF1B24;
+    font-size: 13px;
+}
+
+/* ============================= */
+/* BOOK BUTTON */
+/* ============================= */
+
+.service-book-btn {
+    width: 100%;
+    margin-top: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 13px 15px;
+
+    background: transparent;
+    color: #FFFFFF;
+
+    border: 1px solid #EF1B24;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.service-book-btn i {
+    transition: transform 0.3s ease;
+}
+
+.service-book-btn:hover {
+    background: #EF1B24;
+    color: #FFFFFF;
+}
+
+.service-book-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* ============================= */
+/* BOTTOM CTA */
+/* ============================= */
+
+.services-bottom {
+    max-width: 1250px;
+    margin: 60px auto 0;
+
+    padding: 30px 35px;
+
+    background: #20232B;
+    border: 1px solid #353943;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.services-bottom h3 {
+    color: #FFFFFF;
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.services-bottom p {
+    color: #B8BBC4;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* CTA Button */
+
+.services-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 23px;
+
+    background: #EF1B24;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.services-cta:hover {
+    background: #D4141C;
+    transform: translateY(-3px);
+}
+
+/* ============================= */
+/* TABLET RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 1024px) {
+
+    .services-section {
+        padding: 75px 4%;
+    }
+
+    .services-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .service-card {
+        min-height: 370px;
+    }
+}
+
+/* ============================= */
+/* MOBILE RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    .services-section {
+        padding: 65px 5%;
+    }
+
+    .services-header {
+        margin-bottom: 35px;
+    }
+
+    .services-heading {
+        font-size: 30px;
+    }
+
+    .services-subtitle {
+        font-size: 14px;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service-card {
+        min-height: auto;
+        padding: 24px 20px;
+    }
+
+    .services-bottom {
+        margin-top: 35px;
+        padding: 25px 20px;
+
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .services-bottom h3 {
+        font-size: 20px;
+    }
+
+    .services-cta {
+        width: 100%;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+
+    .services-heading {
+        font-size: 26px;
+    }
+
+    .service-card h3 {
+        font-size: 19px;
+    }
+
+    .service-card-top {
+        flex-wrap: wrap;
+    }
+}
