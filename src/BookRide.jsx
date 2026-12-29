@@ -7,6 +7,168 @@ import "leaflet/dist/leaflet.css";
 import RideMap from "./RideMap";
 import BookingConfirmation from "./BookingConfirmation";
 
+// Reusable Location Autocomplete Component
+function LocationSearch({
+  label,
+  icon,
+  value,
+  onTextChange,
+  onSelect,
+  biasCoords,
+  placeholder,
+}) {
+  const [suggestions, setSuggestions] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  React.useEffect(() => {
+    if (!value.trim() || value.trim().length < 3) {
+      setSuggestions([]);
+      setLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(async () => {
+      try {
+        setLoading(true);
+
+        const params = new URLSearchParams({
+          q: `${value.trim()}, India`,
+          limit: "6",
+          lang: "en",
+        });
+
+        // Prefer results near the selected pickup location.
+        if (biasCoords) {
+          params.set("lat", String(biasCoords[0]));
+          params.set("lon", String(biasCoords[1]));
+        }
+
+        const response = await fetch(
+          `https://photon.komoot.io/api/?${params.toString()}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error("Location search failed");
+        }
+
+        const data = await response.json();
+
+        setSuggestions(data.features || []);
+        setShowSuggestions(true);
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("Location search error:", error);
+          setSuggestions([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }, 500);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [value, biasCoords]);
+
+  const getLocationName = (properties) => {
+    const parts = [
+      properties.name,
+      properties.street,
+      properties.district,
+      properties.city,
+      properties.state,
+      properties.country,
+    ].filter(Boolean);
+
+    return [...new Set(parts)].join(", ");
+  };
+
+  const handleSelect = (feature) => {
+    const coordinates = feature.geometry.coordinates;
+
+    const selectedLocation = {
+      name: getLocationName(feature.properties),
+      coords: [coordinates[1], coordinates[0]],
+    };
+
+    onSelect(selectedLocation);
+    setSuggestions([]);
+    setShowSuggestions(false);
+  };
+
+  return (
+    <div className="location-input">
+      <label>{label}</label>
+
+      <div className="input-box">
+        <i className={icon}></i>
+
+        <input
+          type="text"
+          placeholder={placeholder}
+          value={value}
+          autoComplete="off"
+          onChange={(e) => {
+            onTextChange(e.target.value);
+            setShowSuggestions(true);
+          }}
+          onFocus={() => setShowSuggestions(true)}
+        />
+
+        {loading && (
+          <i className="fa-solid fa-spinner location-loading"></i>
+        )}
+      </div>
+
+      {showSuggestions && suggestions.length > 0 && (
+        <div className="location-suggestions">
+          {suggestions.map((feature, index) => {
+            const properties = feature.properties;
+
+            return (
+              <button
+                type="button"
+                className="location-suggestion"
+                key={`${properties.osm_id || index}-${index}`}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => handleSelect(feature)}
+              >
+                <span className="suggestion-icon">
+                  <i className="fa-solid fa-location-dot"></i>
+                </span>
+
+                <span className="suggestion-details">
+                  <strong>
+                    {properties.name || properties.street || "Unnamed location"}
+                  </strong>
+
+                  <small>{getLocationName(properties)}</small>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {showSuggestions &&
+        !loading &&
+        value.trim().length >= 3 &&
+        suggestions.length === 0 && (
+          <div className="location-no-results">
+            No locations found. Try another search.
+          </div>
+        )}
+    </div>
+  );
+}
+
 function BookRide() {
   const [selectedVehicle, setSelectedVehicle] = useState("Mini");
 
@@ -19,31 +181,50 @@ function BookRide() {
   const selectedRates = vehicleRates[selectedVehicle];
 
   const [distance, setDistance] = useState(0);
+
   const estimatedFare = Number(distance) * selectedRates;
 
   const [pickup, setPickup] = useState("");
   const [drop, setDrop] = useState("");
+
+  const [pickupCoords, setPickupCoords] = useState(null);
+  const [dropCoords, setDropCoords] = useState(null);
 
   const [rideDate, setRideDate] = useState("");
   const [rideTime, setRideTime] = useState("");
 
   const [booking, setBooking] = useState(null);
 
+  // Pickup location selection
+  const handlePickupSelect = (location) => {
+    setPickup(location.name);
+    setPickupCoords(location.coords);
+  };
+
+  // Drop location selection
+  const handleDropSelect = (location) => {
+    setDrop(location.name);
+    setDropCoords(location.coords);
+  };
+
   // Swap Pickup and Drop
   const swaplocation = () => {
     setPickup(drop);
     setDrop(pickup);
+
+    setPickupCoords(dropCoords);
+    setDropCoords(pickupCoords);
   };
 
   // Handle Booking
   const handleBooking = () => {
-    if (!pickup.trim()) {
-      alert("Please enter pickup location");
+    if (!pickup.trim() || !pickupCoords) {
+      alert("Please select a valid pickup location from suggestions.");
       return;
     }
 
-    if (!drop.trim()) {
-      alert("Please enter drop location");
+    if (!drop.trim() || !dropCoords) {
+      alert("Please select a valid destination from suggestions.");
       return;
     }
 
@@ -58,22 +239,21 @@ function BookRide() {
     }
 
     if (distance <= 0) {
-      alert("Please select valid pickup and drop locations");
+      alert("Please wait until your route and distance are calculated.");
       return;
     }
 
     // Generate Unique Booking ID
     const bookingId = "RE" + Date.now();
 
-    // Booking Details
     const bookingDetails = {
-      bookingId: bookingId,
-      pickup: pickup,
-      drop: drop,
+      bookingId,
+      pickup,
+      drop,
       date: rideDate,
       time: rideTime,
       vehicle: selectedVehicle,
-      distance: distance,
+      distance,
       fare: estimatedFare.toFixed(2),
     };
 
@@ -85,7 +265,6 @@ function BookRide() {
   return (
     <section className="book-ride-section" id="ride">
 
-      {/* Section Heading */}
       <div className="booking-heading">
         <span>BOOK YOUR JOURNEY</span>
 
@@ -100,35 +279,27 @@ function BookRide() {
         </p>
       </div>
 
-      {/* Booking Form and Map */}
       {!booking && (
         <div className="booking-container">
 
-          {/* Left Side - Booking Form */}
           <div className="booking-form">
 
             <h3>Where would you like to go?</h3>
 
-            {/* Pickup and Drop */}
             <div className="location-wrapper">
 
-              {/* Pickup */}
-              <div className="location-input">
-                <label>Pickup Location</label>
+              <LocationSearch
+                label="Pickup Location"
+                icon="fa-solid fa-location-dot pickup-icon"
+                value={pickup}
+                onTextChange={(value) => {
+                  setPickup(value);
+                  setPickupCoords(null);
+                }}
+                onSelect={handlePickupSelect}
+                placeholder="Enter pickup location"
+              />
 
-                <div className="input-box">
-                  <i className="fa-solid fa-location-dot pickup-icon"></i>
-
-                  <input
-                    type="text"
-                    placeholder="Enter pickup location"
-                    value={pickup}
-                    onChange={(e) => setPickup(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              {/* Swap Button */}
               <button
                 className="swap-location-btn"
                 type="button"
@@ -138,25 +309,21 @@ function BookRide() {
                 ⇅
               </button>
 
-              {/* Drop */}
-              <div className="location-input">
-                <label>Drop Location</label>
-
-                <div className="input-box">
-                  <i className="fa-solid fa-location-crosshairs drop-icon"></i>
-
-                  <input
-                    type="text"
-                    placeholder="Enter destination"
-                    value={drop}
-                    onChange={(e) => setDrop(e.target.value)}
-                  />
-                </div>
-              </div>
+              <LocationSearch
+                label="Drop Location"
+                icon="fa-solid fa-location-crosshairs drop-icon"
+                value={drop}
+                onTextChange={(value) => {
+                  setDrop(value);
+                  setDropCoords(null);
+                }}
+                onSelect={handleDropSelect}
+                biasCoords={pickupCoords}
+                placeholder="Enter destination"
+              />
 
             </div>
 
-            {/* Date and Time */}
             <div className="ride-schedule">
 
               <div>
@@ -181,12 +348,10 @@ function BookRide() {
 
             </div>
 
-            {/* Vehicle Selection */}
             <h3 className="vehicle-heading">Choose Your Ride</h3>
 
             <div className="vehicle-options">
 
-              {/* Mini */}
               <div
                 className={`vehicle-card ${
                   selectedVehicle === "Mini" ? "selected" : ""
@@ -210,7 +375,6 @@ function BookRide() {
                 )}
               </div>
 
-              {/* Sedan */}
               <div
                 className={`vehicle-card ${
                   selectedVehicle === "Sedan" ? "selected" : ""
@@ -234,7 +398,6 @@ function BookRide() {
                 )}
               </div>
 
-              {/* SUV */}
               <div
                 className={`vehicle-card ${
                   selectedVehicle === "Suv" ? "selected" : ""
@@ -260,7 +423,6 @@ function BookRide() {
 
             </div>
 
-            {/* Fare Estimate */}
             <div className="fare-estimate">
               <p>Estimated Fare</p>
 
@@ -269,7 +431,6 @@ function BookRide() {
               <p>Estimated Total: ₹{estimatedFare.toFixed(2)}</p>
             </div>
 
-            {/* Book Button */}
             <button
               className="book-ride-btn"
               type="button"
@@ -281,8 +442,9 @@ function BookRide() {
 
           </div>
 
-          {/* Right Side - Map */}
           <RideMap
+            pickupCoords={pickupCoords}
+            dropCoords={dropCoords}
             pickup={pickup}
             drop={drop}
             onDistanceChange={setDistance}
@@ -291,7 +453,6 @@ function BookRide() {
         </div>
       )}
 
-      {/* Booking Confirmation */}
       {booking && (
         <BookingConfirmation booking={booking} />
       )}
