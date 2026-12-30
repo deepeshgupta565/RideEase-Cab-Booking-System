@@ -9,6 +9,7 @@ import About from "./About";
 import AuthModal from "./Auth.jsx";
 import Chatbot from "./Chatbot.jsx";
 import './App.css'
+import Footer from "./Footer";
 export default function App() {
 
   // Authentication states
@@ -61,6 +62,7 @@ export default function App() {
         onClose={() => setChatOpen(false)}
       />
     <Service/>
+    <Footer />
     </div>
   );
 }

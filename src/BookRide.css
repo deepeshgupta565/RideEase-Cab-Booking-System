@@ -929,3 +929,10 @@
 .map-error {
   color: #ef1b24;
 }
+@media (max-width: 480px) {
+  .swap-location-btn {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
